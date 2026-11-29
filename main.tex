@@ -1,0 +1,68 @@
+% !TeX program = lualatex
+\documentclass[margintoc]{handout} % margintoc: table of contents in the
+                                   % margin, beside the title
+% Further options: margincites=first|all|none, margincitestyle=short|full
+
+% Anything left out (except \title) is simply not printed.
+
+% ---- Title head --------------------------------------------------------------
+% \logo{assets/logos/placeholder-logo} % top of the margin column
+\emblem[width=0.85\paperwidth, color=black!2, right=0.23, bottom=0.1]{assets/lmu-siegel}
+                                       % watermark on the first page
+\infoline{\textit{Seminar}, Sitzung 1} % top left, free text
+\date{\today}                          % line below; or e.g. \date{10.10.2026}
+
+% ---- Title block -------------------------------------------------------------
+\documenttype{HANDOUT}                 % label above the title, as typed
+\title[Kurztitel]{Titel des Handouts}  % [short title for the running head]
+\subtitle{Untertitel}
+\author[1]{Vorname Nachname}           % one to three authors; [n] = number
+\affiliation[1]{Fakultät für Physik, Ludwig-Maximilians-Universität München}
+
+\addbibresource{references.bib}
+
+% ---- Example content ---------------------------------------------------------
+% Provides the German dummy text (\blindtext). Delete once the text is real.
+\usepackage{blindtext}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\blindtext
+\end{abstract}
+
+\section{Einleitung}
+
+\blindtext\sidenote{Eine nummerierte Anmerkung im Rand.}
+
+\blindtext~\cite{tufte_visual_2001}
+
+\section{Abbildungen}
+
+\blindtext
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{example-image-a}
+  \caption{Abbildung in der Textspalte; die Beschriftung steht im Rand}
+  \label{fig:text}
+\end{figure}
+
+\blindtext
+\begin{marginfigure}
+  \includegraphics[width=\linewidth]{example-image-b}
+  \caption{Abbildung im Rand}
+  \label{fig:rand}
+\end{marginfigure}
+
+\blindtext
+
+\section{Zusammenfassung}
+
+\blindtext\marginnote{Eine Randnotiz ohne Nummer.}
+
+\printbibliography
+
+\end{document}
